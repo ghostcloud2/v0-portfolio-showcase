@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Award, FileText, ExternalLink, X, ChevronRight, Eye, Download } from "lucide-react";
+import { Award, FileText, X, ChevronRight, Eye, Download, FileUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import Link from "next/link";
@@ -81,9 +81,15 @@ December 2023`,
 
 export function Documents() {
   const [selectedDoc, setSelectedDoc] = useState<string | null>(null);
+  const [showPdfViewer, setShowPdfViewer] = useState(false);
   const { ref, isVisible } = useScrollAnimation();
 
   const selectedDocument = documents.find((doc) => doc.id === selectedDoc);
+
+  const handleCloseModal = () => {
+    setSelectedDoc(null);
+    setShowPdfViewer(false);
+  };
 
   return (
     <section id="documents" className="py-24 scroll-mt-24">
@@ -150,58 +156,87 @@ export function Documents() {
         {selectedDocument && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in-up"
-            onClick={() => setSelectedDoc(null)}
+            onClick={handleCloseModal}
           >
             <div
-              className="relative w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl bg-card border border-border p-6 shadow-2xl animate-scale-in"
+              className={`relative w-full ${showPdfViewer ? "max-w-4xl h-[90vh]" : "max-w-2xl max-h-[80vh]"} overflow-hidden rounded-2xl bg-card border border-border shadow-2xl animate-scale-in flex flex-col`}
               onClick={(e) => e.stopPropagation()}
             >
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute top-4 right-4"
-                onClick={() => setSelectedDoc(null)}
-              >
-                <X className="w-5 h-5" />
-              </Button>
-
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                  <selectedDocument.icon className="w-6 h-6" />
+              <div className="flex items-center justify-between p-4 border-b border-border shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                    <selectedDocument.icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-foreground">
+                      {selectedDocument.title}
+                    </h3>
+                    <p className="text-sm text-primary">
+                      {selectedDocument.organization}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-bold text-xl text-foreground">
-                    {selectedDocument.title}
-                  </h3>
-                  <p className="text-sm text-primary">
-                    {selectedDocument.organization}
-                  </p>
-                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleCloseModal}
+                >
+                  <X className="w-5 h-5" />
+                </Button>
               </div>
 
-              <div className="prose prose-sm dark:prose-invert max-w-none">
-                <pre className="whitespace-pre-wrap font-sans text-sm text-foreground/90 bg-secondary/30 p-4 rounded-lg leading-relaxed">
-                  {selectedDocument.content}
-                </pre>
-              </div>
+              {showPdfViewer ? (
+                <div className="flex-1 overflow-hidden">
+                  <iframe
+                    src={selectedDocument.pdfUrl}
+                    className="w-full h-full border-0"
+                    title={`${selectedDocument.title} PDF`}
+                  />
+                </div>
+              ) : (
+                <div className="flex-1 overflow-y-auto p-6">
+                  <div className="prose prose-sm dark:prose-invert max-w-none">
+                    <pre className="whitespace-pre-wrap font-sans text-sm text-foreground/90 bg-secondary/30 p-4 rounded-lg leading-relaxed">
+                      {selectedDocument.content}
+                    </pre>
+                  </div>
+                </div>
+              )}
 
               {/* PDF Actions */}
-              <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-border">
+              <div className="flex flex-wrap gap-3 p-4 border-t border-border shrink-0 bg-card">
+                <Button
+                  onClick={() => setShowPdfViewer(!showPdfViewer)}
+                  variant={showPdfViewer ? "secondary" : "default"}
+                  className="gap-2"
+                >
+                  {showPdfViewer ? (
+                    <>
+                      <FileText className="w-4 h-4" />
+                      Show Text
+                    </>
+                  ) : (
+                    <>
+                      <FileUp className="w-4 h-4" />
+                      View PDF Document
+                    </>
+                  )}
+                </Button>
                 <Link
                   href={selectedDocument.pdfUrl}
                   target="_blank"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors font-medium text-sm"
                 >
                   <Eye className="w-4 h-4" />
-                  View PDF
+                  Open in New Tab
                 </Link>
                 <Link
                   href={selectedDocument.pdfUrl}
                   download
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors font-medium text-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border text-foreground hover:bg-secondary/50 transition-colors font-medium text-sm"
                 >
                   <Download className="w-4 h-4" />
-                  Download PDF
+                  Download
                 </Link>
               </div>
             </div>
