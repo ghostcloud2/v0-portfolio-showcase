@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Github, Linkedin, Mail, MapPin, Phone, Download, Sparkles } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone, Download, Sparkles, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { email, portfolioUrl, resumeUrl } from "@/lib/contact-links";
 import { LiveClock } from "@/components/live-clock";
 import { Button } from "@/components/ui/button";
 
@@ -32,7 +33,7 @@ export function Hero() {
   return (
     <section className="min-h-screen flex flex-col lg:flex-row">
       {/* Left Sidebar */}
-      <div className="lg:w-1/2 lg:fixed lg:h-screen lg:top-0 lg:left-0 flex flex-col justify-between p-8 lg:p-12 xl:p-16">
+      <div className="lg:w-1/2 lg:fixed lg:h-screen lg:overflow-y-auto lg:top-0 lg:left-0 flex flex-col justify-between p-8 lg:p-12 xl:p-16">
         <div>
           {/* Top bar with theme toggle and clock */}
           <div 
@@ -135,7 +136,7 @@ export function Hero() {
             {[
               { icon: Github, href: "https://github.com", label: "GitHub" },
               { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { icon: Mail, href: "mailto:r.kipkemboi.mutai@gmail.com", label: "Email" },
+              { icon: Mail, href: `mailto:${email}`, label: "Email" },
             ].map((social, index) => (
               <Link
                 key={social.label}
@@ -156,11 +157,11 @@ export function Hero() {
               asChild
               className="relative bg-primary text-primary-foreground hover:bg-primary/90 gap-2 group overflow-hidden"
             >
-              <Link href="mailto:r.kipkemboi.mutai@gmail.com">
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                 <Download className="w-4 h-4 group-hover:animate-bounce" />
-                Download Resume
-              </Link>
+                View CV
+              </a>
             </Button>
           </div>
         </div>
@@ -216,6 +217,13 @@ export function Hero() {
               {"I'm glad you're here! Explore my work and let's create something amazing together."}
             </p>
 
+            <Button asChild className="relative z-10 gap-2">
+              <a href={portfolioUrl} target="_blank" rel="noopener noreferrer">
+                View my portfolio
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </a>
+            </Button>
+
             {/* Scroll indicator */}
             <div 
               className="flex flex-col items-center gap-3 mt-12 animate-fade-in-up"
@@ -268,7 +276,7 @@ export function ContactInfo() {
       </span>
       <span className="flex items-center gap-2">
         <Mail className="w-4 h-4" />
-        r.kipkemboi.mutai@gmail.com
+        <a href={`mailto:${email}`}>{email}</a>
       </span>
     </div>
   );

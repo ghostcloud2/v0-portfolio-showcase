@@ -1,7 +1,8 @@
 "use client";
 
-import { Mail, MapPin, Phone, Send, MessageSquare } from "lucide-react";
+import { Mail, MapPin, Phone, Send, MessageSquare, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { email, portfolioUrl } from "@/lib/contact-links";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
@@ -43,34 +44,36 @@ export function Contact() {
 
             <div className={`space-y-4 mb-8 scroll-animate stagger-2 ${isVisible ? "visible" : ""}`}>
               <Link
-                href="mailto:r.kipkemboi.mutai@gmail.com"
+                href={`mailto:${email}`}
                 className="flex items-center gap-4 p-4 rounded-xl bg-secondary/30 hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-all group"
               >
                 <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-sm font-medium text-foreground">
                     Email
                   </span>
-                  <span className="text-sm">r.kipkemboi.mutai@gmail.com</span>
+                  <span className="text-sm [overflow-wrap:anywhere]">{email}</span>
                 </div>
               </Link>
 
-              <Link
-                href="mailto:robinsonkip2@gmail.com"
+              <a
+                href={portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 rounded-xl bg-secondary/30 hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-all group"
               >
-                <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <Mail className="w-5 h-5" />
+                <div className="shrink-0 p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <ArrowUpRight aria-hidden="true" className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-sm font-medium text-foreground">
-                    Alt Email
+                    View my portfolio
                   </span>
-                  <span className="text-sm">robinsonkip2@gmail.com</span>
+                  <span className="text-sm">Projects and journal</span>
                 </div>
-              </Link>
+              </a>
 
               <Link
                 href="tel:+254748887180"
@@ -107,7 +110,7 @@ export function Contact() {
               size="lg"
               className={`bg-primary text-primary-foreground hover:bg-primary/90 gap-2 w-full sm:w-auto scroll-animate stagger-3 ${isVisible ? "visible" : ""}`}
             >
-              <Link href="mailto:r.kipkemboi.mutai@gmail.com">
+              <Link href={`mailto:${email}`}>
                 <Send className="w-4 h-4" />
                 Send Message
               </Link>
