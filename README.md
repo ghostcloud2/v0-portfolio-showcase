@@ -1,4 +1,10 @@
-# Portfolio showcase
+# Robinson Kipkemboi
+
+[Developer website](https://robinson-kipkemboi.vercel.app/) · [Interactive portfolio](https://robinson-kipkemboi-portfolio.vercel.app/) · [Web developer CV](https://robinson-kipkemboi-portfolio.vercel.app/assets/Robinson-Kipkemboi-CV.pdf?v=4) · [Wasel AI Lighthouse report](https://robinson-kipkemboi-portfolio.vercel.app/#proof/audit)
+
+The repository root contains my Next.js developer site. The [portfolio folder](./portfolio) includes the separate static website, its source files, the CV and a standalone HTML copy. The static Vercel project is published separately from `portfolio/site`. See the [portfolio instructions](./portfolio/README.md) for local previews and journal updates.
+
+## Next.js site
 
 *Automatically synced with your [v0.app](https://v0.app) deployments*
 
