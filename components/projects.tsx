@@ -7,6 +7,15 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const projects = [
   {
+    title: "Wasel Careers AI",
+    subtitle: "Bilingual job search for Qatar and the GCC",
+    description:
+      "I built a job search platform in English and Arabic that checks vacancies from employer career pages and approved feeds. Candidates can compare jobs with their CV, save roles, track applications and prepare for interviews. Each listing links directly to the employer’s application page.",
+    stack: ["Base44", "AI matching", "English and Arabic", "Mobile web"],
+    link: "https://wasel-career-path.base44.app/",
+    featured: true,
+  },
+  {
     title: "KaziLens AI",
     subtitle: "Career Accelerator Marketplace",
     description:
