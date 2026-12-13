@@ -16,6 +16,15 @@ const projects = [
     featured: true,
   },
   {
+    title: "Zenith Chess",
+    subtitle: "Online chess and a talking opponent",
+    description:
+      "I built a browser chess app with five difficulty levels, spoken commentary from the Knightmare engine and online rooms where friends can play for points. Players can request hints and review every move after a game. You can start playing without signing in.",
+    stack: ["Base44", "Multiplayer", "Chess engine", "Voice commentary"],
+    link: "https://airborne-zenith-chess-flow.base44.app/",
+    featured: true,
+  },
+  {
     title: "KaziLens AI",
     subtitle: "Career Accelerator Marketplace",
     description:
